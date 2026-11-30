@@ -344,6 +344,11 @@
 
         Livewire.on("updateSelectedSecondary", function () {
             secondaryOutTotalReload();
+
+            updateSecondaryInQty("Rft");
+            updateSecondaryInQty("Defect");
+            updateSecondaryInQty("Rework");
+            updateSecondaryInQty("Reject");
         })
 
         Livewire.on('toInputPanel', (type) => {

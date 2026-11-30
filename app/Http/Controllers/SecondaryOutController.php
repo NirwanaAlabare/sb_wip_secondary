@@ -692,7 +692,8 @@ class SecondaryOutController extends Controller
                 output_secondary_out.id is null and
                 act_costing.id = '".$request->worksheet."' and
                 so_det.color = '".$request->color."' and
-                so_det.size = '".$request->size."'
+                so_det.size = '".$request->size."' and
+                output_secondary_in.secondary_id = '".$request->selectedSecondary."'
                 ".($request->sewingLine ? " and userpassword.username = '".$request->sewingLine."' " : "")."
             ")->
             first();
