@@ -11,18 +11,21 @@
     </div>
     <div class="row justify-content-center g-3">
         <div class="col-12">
-            <div class="d-flex flex-column align-items-center justify-content-center gap-3">
-                <div class="d-flex justify-content-center w-50" wire:ignore>
-                    <select class="form-select form-select-sm select2 w-auto" name="selectedSecondary" id="selectedSecondary">
+            <div class="row align-items-center">
+                <div class="col-12 col-md-4 mb-2 mb-md-0" wire:ignore>
+                    <select class="form-select form-select select2 w-auto" name="selectedSecondary" id="selectedSecondary" style="min-width: 150px">
                         @foreach ($secondaryMaster as $secondary)
-                            <option value="{{ $secondary->id }}">{{ $secondary->secondary }}</option>
+                            <option value="{{ $secondary->id }}"><span class="fw-bold"><strong>{{ strtoupper($secondary->secondary) }}</strong></span></option>
                         @endforeach
                     </select>
                 </div>
-                <div class="d-flex justify-content-center gap-1 w-50">
-                    <button type="button" class="btn btn-sm btn-sb-secondary-outline {{ $mode == "sum" ? "active" : "" }}" {{ $mode == "sum" ? "disabled" : "" }} id="button-in-out">SUM</button>
-                    <button type="button" class="btn btn-sm btn-rework {{ $mode == "out" ? "active" : "" }}" {{ $mode == "out" ? "disabled" : "" }} id="button-out">OUT</button>
+                <div class="col-12 col-md-4 d-flex justify-content-center">
+                    <div class="d-flex gap-1">
+                        <button type="button" class="btn btn btn-sb-secondary-outline {{ $mode == "sum" ? "active" : "" }}" {{ $mode == "sum" ? "disabled" : "" }} id="button-in-out">SUM</button>
+                        <button type="button" class="btn btn btn-rework {{ $mode == "out" ? "active" : "" }}" {{ $mode == "out" ? "disabled" : "" }} id="button-out">OUT</button>
+                    </div>
                 </div>
+                <div class="d-none d-md-block col-md-4"></div>
             </div>
         </div>
 
@@ -182,6 +185,14 @@
                 theme: "bootstrap-5",
                 width: $(this).data('width') ? $(this).data('width') : $(this).hasClass('w-100') ? '100%' : 'style',
                 placeholder: $(this).data('placeholder'),
+                templateResult: function (item) {
+                    if (!item.id) return item.text;
+                    return $('<strong>').text(item.text);
+                },
+                templateSelection: function (item) {
+                    if (!item.id) return item.text;
+                    return $('<strong>').text(item.text);
+                }
             });
 
             $('.select2-secondary-in-out-modal').select2({
