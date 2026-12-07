@@ -21,7 +21,7 @@
             <div class="col-12 col-md-4 d-flex justify-content-center">
                 <div class="d-flex gap-1">
                     <button type="button" class="btn btn btn-sb-secondary-outline {{ $mode == "sum" ? "active" : "" }}" {{ $mode == "sum" ? "disabled" : "" }} id="button-in-out">SUM</button>
-                    <button type="button" class="btn btn btn-rework {{ $mode == "out" ? "active" : "" }}" {{ $mode == "out" ? "disabled" : "" }} id="button-out">OUT</button>
+                    <button type="button" class="btn btn btn-defect {{ $mode == "in" ? "active" : "" }}" {{ $mode == "in" ? "disabled" : "" }} id="button-in">IN</button>
                 </div>
             </div>
             <div class="d-none d-md-block col-md-4"></div>
